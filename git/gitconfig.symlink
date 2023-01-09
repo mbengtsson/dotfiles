@@ -3,12 +3,6 @@
 [user]
 	name = Marcus Bengtsson
 	email = marcus.bengtsson@elysics.se
-[diff]
-	tool = bc3
-[difftool]
-  prompt = false
-[merge]
-	tool = bc3
 [init]
 
 [alias]
@@ -20,7 +14,17 @@
 	submodulesummary = true
 [push]
 	default = simple
-[difftool "bc3"]
-	trustExitCode = true
-[mergetool "bc3"]
-	trustExitCode = true
+
+[merge]
+	tool = kdiff3
+[mergetool "kdiff3"]
+	trustExitCode = false
+[mergetool]
+	prompt = false
+[diff]
+	guitool = kdiff3
+	tool = kdiff3
+[difftool "kdiff3"]
+	trustExitCode = false
+[difftool]
+	prompt = false

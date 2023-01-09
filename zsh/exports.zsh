@@ -2,6 +2,8 @@
 # sourced by .zshrc
 
 export TERM=xterm-256color
+#export TERM=alacritty
+export COLORTERM=truecolor
 export VTE_VERSION="100"
 
 export PAGER=less
@@ -23,4 +25,4 @@ export PATH="/usr/local/sbin:$PATH"
 
 export MINICOM="-c on"
 
-export GOPATH=/home/marcus/Dev/go
+export GOPATH=/home/marcus/Dev/Go

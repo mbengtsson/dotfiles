@@ -9,7 +9,7 @@ export ZSH=$DOTFILES/zsh
 for config ($ZSH/**/*.zsh) source $config
 
 # Source git-completion and git-prompt
-source $DOTFILES/git/git-prompt.sh
+# source $DOTFILES/git/git-prompt.sh
 source $DOTFILES/git/git-completion.zsh &>/dev/null
 
 # History
@@ -27,10 +27,12 @@ setopt HIST_IGNORE_SPACE
 setopt HIST_NO_STORE
 setopt HIST_VERIFY
 setopt EXTENDED_HISTORY
+setopt INTERACTIVECOMMENTS
 
 # Globbing
 setopt GLOBDOTS
 setopt EXTENDEDGLOB
+setopt NUMERICGLOBSORT
 
 # CD
 setopt AUTO_CD
@@ -51,9 +53,9 @@ autoload -U zmv
 alias mmv="noglob zmv"
 
 # Vi mode
-bindkey -v
-zle -N zle-line-init
-zle -N zle-keymap-select
+#bindkey -v
+#zle -N zle-line-init
+#zle -N zle-keymap-select
 
 # Ensure that arrow keys work as they should
 bindkey '\e[A' up-line-or-history
@@ -77,6 +79,9 @@ bindkey '\e[3~' delete-char
 # Enable reverse search
 bindkey '^R' history-incremental-pattern-search-backward
 
+# History expansion on space
+bindkey ' ' magic-space
+
 # make less more friendly for non-text input files, see lesspipe(1)
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
@@ -85,6 +90,11 @@ bindkey '^R' history-incremental-pattern-search-backward
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 
 source /usr/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#999'
 
 # Disable "Software Flow Control (XON/XOFF)" so that terminal will not hang on C-s
 stty -ixon
+
+eval "$(starship init zsh)"
+neofetch --disable theme icons packages term
