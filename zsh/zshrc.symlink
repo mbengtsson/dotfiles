@@ -96,5 +96,7 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#999'
 # Disable "Software Flow Control (XON/XOFF)" so that terminal will not hang on C-s
 stty -ixon
 
+eval "$(zoxide init --cmd cd zsh)"
 eval "$(starship init zsh)"
 neofetch --disable theme icons packages term
+

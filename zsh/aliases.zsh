@@ -12,10 +12,15 @@ fi
 alias ls='ls ${colorflag}'
 
 # some more ls aliases
-alias l.='ls -d .* ${colorflag}'
-alias ll='ls -alF ${colorflag}'
-alias la='ls -A ${colorflag}'
-alias l='ls -CF ${colorflag}'
+alias ls=exa
+alias l.='exa -d'
+alias ll='exa -alBg --git --time-style=long-iso'
+alias la='exa -A'
+
+# alias l.='ls -d .* ${colorflag}'
+# alias ll='ls -alF ${colorflag}'
+# alias la='ls -A ${colorflag}'
+# alias l='ls -CF ${colorflag}'
 
 alias cd..='cd ..'
 alias cd...='cd ../..'
@@ -29,6 +34,7 @@ alias vimf='vim --remote-silent'
 alias pgrep='ps -eo "%p %c %U %C" | grep'
 alias nano='nano -m'
 alias emacs='emacs -nw'
+alias youtube-dl='yt-dlp'
 
 alias pushrefs='git push origin HEAD:refs/for/master'
 alias gitclean='git reflog expire --expire=now --all && git gc --prune=now --aggressive'
